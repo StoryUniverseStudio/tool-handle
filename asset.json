@@ -1,13 +1,24 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.0.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
   "schema": 1,
   "name": "tool-handle",
   "title": "Tool handle",
   "description": "One adjustable wooden handle for Blender that suits axes, broad axes, hatchets, hammers, sledgehammers and shovels.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/tool-handle",
+  "tags": [
+    "axe",
+    "hammer",
+    "handle",
+    "hickory",
+    "shovel",
+    "tool-part",
+    "wood",
+    "woodworking"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
   "blender": {
     "tested": "5.3"
   }
