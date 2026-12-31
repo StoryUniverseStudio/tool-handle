@@ -1,25 +1,290 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "tool-handle",
   "title": "Tool handle",
   "description": "One adjustable wooden handle for Blender that suits axes, broad axes, hatchets, hammers, sledgehammers and shovels.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/tool-handle",
-  "tags": [
-    "axe",
-    "hammer",
-    "handle",
-    "hickory",
-    "shovel",
-    "tool-part",
-    "wood",
-    "woodworking"
-  ],
+  "tags": ["axe", "hammer", "handle", "hickory", "shovel", "tool-part", "wood", "woodworking"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "axe-handle-810", "name": "Axe handle 810", "offer": {"kind": "node_group", "name": "Tool handle"}, "settings": {"Seed": 1}},
+    {
+      "id": "curved-axe-handle-900",
+      "name": "Curved axe handle 900",
+      "offer": {"kind": "node_group", "name": "Tool handle"},
+      "settings": {"Seed": 2, "Length": 0.9, "Curve": 0.6}
+    },
+    {
+      "id": "broad-axe-handle-630",
+      "name": "Broad axe handle 630",
+      "offer": {"kind": "node_group", "name": "Tool handle"},
+      "settings": {"Seed": 3, "Length": 0.63, "Curve": 0.12, "Sideways bend": -0.06, "Eye length": 0.052, "Eye width": 0.021, "Eye depth": 0.08}
+    },
+    {
+      "id": "hatchet-handle-360",
+      "name": "Hatchet handle 360",
+      "offer": {"kind": "node_group", "name": "Tool handle"},
+      "settings": {
+        "Seed": 4,
+        "Length": 0.36,
+        "Grip width": 0.031,
+        "Grip thickness": 0.022,
+        "Eye length": 0.03,
+        "Eye width": 0.014,
+        "Eye depth": 0.05,
+        "Shoulder": 0.05,
+        "Swell": 0.35,
+        "Swell length": 0.045
+      }
+    },
+    {
+      "id": "hammer-handle-330",
+      "name": "Hammer handle 330",
+      "offer": {"kind": "node_group", "name": "Tool handle"},
+      "settings": {
+        "Seed": 5,
+        "Length": 0.33,
+        "Grip width": 0.032,
+        "Grip thickness": 0.024,
+        "Eye length": 0.024,
+        "Eye width": 0.015,
+        "Eye point": 0.0,
+        "Eye depth": 0.028,
+        "Shoulder": 0.09,
+        "Swell": 0.1
+      }
+    },
+    {
+      "id": "sledgehammer-handle-900",
+      "name": "Sledgehammer handle 900",
+      "offer": {"kind": "node_group", "name": "Tool handle"},
+      "settings": {
+        "Seed": 6,
+        "Length": 0.9,
+        "Grip width": 0.037,
+        "Grip thickness": 0.028,
+        "Eye length": 0.036,
+        "Eye width": 0.025,
+        "Eye point": 0.0,
+        "Eye depth": 0.06,
+        "Shoulder": 0.2,
+        "Swell": 0.1
+      }
+    },
+    {
+      "id": "shovel-handle-1200",
+      "name": "Shovel handle 1200",
+      "offer": {"kind": "node_group", "name": "Tool handle"},
+      "settings": {
+        "Seed": 7,
+        "Length": 1.2,
+        "Grip width": 0.036,
+        "Grip thickness": 0.036,
+        "Flat sides": 0.0,
+        "Eye length": 0.031,
+        "Eye width": 0.031,
+        "Eye point": 0.0,
+        "Eye depth": 0.12,
+        "Shoulder": 0.15,
+        "Swell": 0.0,
+        "Hand wear": 0.8
+      }
+    },
+    {
+      "id": "bearded-axe-handle-700",
+      "name": "Bearded axe handle 700",
+      "offer": {"kind": "node_group", "name": "Tool handle"},
+      "settings": {"Seed": 8, "Length": 0.7, "Eye depth": 0.06}
+    },
+    {
+      "id": "maul-handle-900",
+      "name": "Maul handle 900",
+      "offer": {"kind": "node_group", "name": "Tool handle"},
+      "settings": {"Seed": 9, "Length": 0.9, "Grip width": 0.039, "Grip thickness": 0.029, "Eye depth": 0.07, "Shoulder": 0.14}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Tool handle",
+        "kind": "node_group",
+        "file": "Tool handle.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {
+            "name": "Length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.81,
+            "min": 0.08,
+            "max": 2.5,
+            "description": "The whole handle, including the part inside the head"
+          },
+          {"name": "Grip width", "type": "number", "unit": "m", "default": 0.036, "min": 0.008, "max": 0.12, "description": "Front to back"},
+          {
+            "name": "Grip thickness",
+            "type": "number",
+            "unit": "m",
+            "default": 0.025,
+            "min": 0.008,
+            "max": 0.12,
+            "description": "Side to side"
+          },
+          {
+            "name": "Flat sides",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.25,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "0 is oval, 1 has flat sides"
+          },
+          {
+            "name": "Curve",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": -1.0,
+            "max": 1.0,
+            "description": "0 is straight. Later axes have a curved handle"
+          },
+          {
+            "name": "Sideways bend",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": -0.3,
+            "max": 0.3,
+            "description": "How far the far end leans to the left, or to the right if negative. For broad axes"
+          },
+          {
+            "name": "Eye length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.046,
+            "min": 0.006,
+            "max": 0.2,
+            "description": "Front to back, to match the hole in the head"
+          },
+          {"name": "Eye width", "type": "number", "unit": "m", "default": 0.019, "min": 0.004, "max": 0.1, "description": "Side to side"},
+          {
+            "name": "Eye point",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 0.8,
+            "description": "How much the front of the hole narrows"
+          },
+          {
+            "name": "Eye depth",
+            "type": "number",
+            "unit": "m",
+            "default": 0.075,
+            "min": 0.005,
+            "max": 0.4,
+            "description": "How much of the handle is inside the head"
+          },
+          {
+            "name": "Stands out",
+            "type": "number",
+            "unit": "m",
+            "default": 0.003,
+            "min": 0.0,
+            "max": 0.1,
+            "description": "How far the end sticks out of the top of the head"
+          },
+          {
+            "name": "Shoulder",
+            "type": "number",
+            "unit": "m",
+            "default": 0.1,
+            "min": 0.005,
+            "max": 0.6,
+            "description": "How gradually it changes from the head end to the grip"
+          },
+          {
+            "name": "Swell",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.25,
+            "min": 0.0,
+            "max": 1.5,
+            "description": "A thicker end, so it does not slip out of the hand"
+          },
+          {"name": "Swell length", "type": "number", "unit": "m", "default": 0.07, "min": 0.005, "max": 0.5},
+          {"name": "End rounding", "type": "number", "unit": "m", "default": 0.006, "min": 0.0005, "max": 0.05},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different handle for each number"},
+          {
+            "name": "Unevenness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Slightly wavy, from being shaped by hand"
+          },
+          {
+            "name": "Tool marks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Long, shallow flats left by a drawknife"
+          },
+          {
+            "name": "Knocks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.35,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Dents. More of them near the head"
+          },
+          {
+            "name": "Hand wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.6,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Polished where hands hold it"
+          },
+          {
+            "name": "Cracks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.25,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Fine drying cracks at the ends. Hero only"
+          },
+          {
+            "name": "Grain position",
+            "type": "number",
+            "unit": "m",
+            "default": 0.05,
+            "min": 0.0,
+            "max": 10.0,
+            "description": "Slides the wood picture around the handle, to choose which grain shows"
+          }
+        ],
+        "slots": ["Wood", "End grain"],
+        "attributes": ["UVMap", "cavity", "wear"]
+      },
+      {"name": "Tool handle", "kind": "object", "file": "Tool handle.blend"}
+    ]
   }
 }
